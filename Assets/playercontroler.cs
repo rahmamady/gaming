@@ -1,0 +1,45 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class playercontroler : MonoBehaviour
+{
+    public float moveSpeed;
+    public float jumpHeight;
+    public KeyCode Spacebar;
+    public KeyCode L;
+    public KeyCode R;
+    public Transform groundCheck;
+    public float groundCheckRadius;
+    public LayerMask whatIsGround;
+    private bool grounded;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(input.GetKeyDown(Spacebar)){
+            jump();
+        }
+    if (input.GetKey(L)){
+        Getcomponent<Rigidbody2D>().velocity=new Vector2(-moveSpeed,Getcomponent<Rigidbody2D>().velocity.y);
+    if(Getcomponent<SpriteRenderer>()!=null){
+        Getcomponent<SpriteRenderer>().flipX=true;
+    }
+    }
+
+    if (input.GetKey(R)){
+        Getcomponent<Rigidbody2D>().velocity=new Vector2(moveSpeed,Getcomponent<Rigidbody2D>()(.velocity.y));
+        if(Getcomponent<SpriteRenderer>()!=null){
+            Getcomponent<SpriteRenderer>().flipX=false;
+        }
+    }
+    }
+    void jump(){
+        Getcomponent<Rigidbody2D>().velocity=new Vector2(Getcomponent<Rigidbody2D>().velocity.x,jumpHeight);
+    }
+}
