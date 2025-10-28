@@ -22,24 +22,24 @@ public class playercontroler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(input.GetKeyDown(Spacebar)){
+        if(Input.GetKeyDown(Spacebar)){
             jump();
         }
-    if (input.GetKey(L)){
-        Getcomponent<Rigidbody2D>().velocity=new Vector2(-moveSpeed,Getcomponent<Rigidbody2D>().velocity.y);
-    if(Getcomponent<SpriteRenderer>()!=null){
-        Getcomponent<SpriteRenderer>().flipX=true;
+    if (Input.GetKey(L)){
+        GetComponent<Rigidbody2D>().velocity=new Vector2(-moveSpeed,GetComponent<Rigidbody2D>().velocity.y);
+    if(GetComponent<SpriteRenderer>()!=null){
+        GetComponent<SpriteRenderer>().flipX=true;
     }
     }
 
-    if (input.GetKey(R)){
-        Getcomponent<Rigidbody2D>().velocity=new Vector2(moveSpeed,Getcomponent<Rigidbody2D>()(.velocity.y));
-        if(Getcomponent<SpriteRenderer>()!=null){
-            Getcomponent<SpriteRenderer>().flipX=false;
+    if (Input.GetKey(R)){
+        GetComponent<Rigidbody2D>().velocity=new Vector2(moveSpeed,GetComponent<Rigidbody2D>().velocity.y);
+        if(GetComponent<SpriteRenderer>()!=null){
+            GetComponent<SpriteRenderer>().flipX=false;
         }
     }
     }
     void jump(){
-        Getcomponent<Rigidbody2D>().velocity=new Vector2(Getcomponent<Rigidbody2D>().velocity.x,jumpHeight);
+        GetComponent<Rigidbody2D>().velocity=new Vector2(GetComponent<Rigidbody2D>().velocity.x,jumpHeight);
     }
 }
